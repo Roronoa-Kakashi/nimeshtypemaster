@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Choose Level - TypeMaster</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="choose-container">
+        <h1>Choose Your Level</h1>
+        <div class="levels">
+            <a href="{{ url_for('level', level=1) }}" class="level-btn level1">Level 1</a>
+            <a href="{{ url_for('level', level=2) }}" class="level-btn level2">Level 2</a>
+            <a href="{{ url_for('level', level=3) }}" class="level-btn level3">Level 3</a>
+            <a href="{{ url_for('level', level=4) }}" class="level-btn level4">Level 4</a>
+            <a href="{{ url_for('level', level=5) }}" class="level-btn level5">Level 5</a>
+        </div>
+    </div>
+</body>
+</html>

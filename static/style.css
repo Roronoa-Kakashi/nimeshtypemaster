@@ -1,0 +1,220 @@
+/* Body */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(120deg, #1f4037, #99f2c8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Container for text and form */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin-top: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Typing text */
+.text {
+    background: #eee;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    height: 90px;
+    padding: 10px;
+    font-size: 16px;
+    resize: none;
+    margin-bottom: 10px;
+}
+
+/* Button */
+button {
+    padding: 8px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Result */
+.result {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* Keyboard is now part of the flow, not fixed */
+.keyboard-container {
+    width: 100%;
+    margin-top: 20px;  /* space above keyboard */
+}
+
+/* Keyboard box */
+.keyboard {
+    width: 100%;
+    background: #141428;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+/* Rows */
+.row {
+    display: flex;
+    justify-content: center;
+    margin: 5px 0;
+}
+
+/* Keys */
+.key {
+    width: 60px;
+    height: 60px;
+    margin: 5px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.15s ease-in-out;
+}
+
+/* Spacebar */
+.key.wide {
+    width: 300px;
+}
+
+/* Glow */
+.key.active {
+    box-shadow: 0 0 15px #00eaff,
+                0 0 40px #00eaff,
+                0 0 70px rgba(0,234,255,0.9);
+}
+
+/* Dynamic colors per level */
+body.level1 { background: linear-gradient(120deg, #1f4037, #99f2c8); }
+body.level2 { background: linear-gradient(120deg, #4b79a1, #283e51); }
+body.level3 { background: linear-gradient(120deg, #ff7e5f, #feb47b); }
+body.level4 { background: linear-gradient(120deg, #6a11cb, #2575fc); }
+body.level5 { background: linear-gradient(120deg, #ff512f, #dd2476); }
+
+/* Keyboard background per level */
+body.level1 .keyboard { background: #141428; color: #00eaff; }
+body.level2 .keyboard { background: #222240; color: #ffeb3b; }
+body.level3 .keyboard { background: #441f1f; color: #ff6a00; }
+body.level4 .keyboard { background: #2b1a4d; color: #8effff; }
+body.level5 .keyboard { background: #3d001f; color: #ff00ff; }
+
+/* Keys colors per level */
+body.level1 .key { background: #1f1f3a; color: #00eaff; }
+body.level2 .key { background: #2c2c4a; color: #ffeb3b; }
+body.level3 .key { background: #5a2b2b; color: #ff6a00; }
+body.level4 .key { background: #3b2266; color: #8effff; }
+body.level5 .key { background: #4b002b; color: #ff00ff; }
+
+/* Buttons colors per level */
+body.level1 button { background: #1f4037; color: white; }
+body.level2 button { background: #283e51; color: white; }
+body.level3 button { background: #ff7e5f; color: white; }
+body.level4 button { background: #2575fc; color: white; }
+body.level5 button { background: #dd2476; color: white; }
+
+body button:hover { opacity: 0.8; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container { width: 95%; }
+    .key { width: 50px; height: 50px; font-size: 18px; }
+    .key.wide { width: 200px; }
+    textarea { height: 80px; }
+}
+/* Choose page container */
+.choose-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+.choose-container h1 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* Levels container vertical */
+.levels {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Level button styles */
+.level-btn {
+    display: block;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 24px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Hover effect */
+.level-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Dynamic colors for each level */
+.level1 { background: linear-gradient(120deg, #1f4037, #99f2c8); }
+.level2 { background: linear-gradient(120deg, #4b79a1, #283e51); }
+.level3 { background: linear-gradient(120deg, #ff7e5f, #feb47b); }
+.level4 { background: linear-gradient(120deg, #6a11cb, #2575fc); }
+.level5 { background: linear-gradient(120deg, #ff512f, #dd2476); }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .choose-container { padding: 20px 15px; }
+    .level-btn { font-size: 20px; padding: 15px; }
+}
+.back-btn {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+/* Dynamic colors per level */
+body.level1 .back-btn { background: #1f4037; color: white; }
+body.level2 .back-btn { background: #283e51; color: white; }
+body.level3 .back-btn { background: #ff7e5f; color: white; }
+body.level4 .back-btn { background: #2575fc; color: white; }
+body.level5 .back-btn { background: #dd2476; color: white; }
+
+.back-btn:hover { opacity: 0.8; }
+

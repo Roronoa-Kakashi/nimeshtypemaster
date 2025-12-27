@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Level 3 - TypeMaster</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="level3"><a href="{{ url_for('choose') }}" class="back-btn">← Back to Levels</a>
+
+<div class="container">
+    <h1>Level 3</h1>
+    <p class="text">{{ text }}</p>
+    <form method="POST" id="typingForm">
+    <input type="hidden" name="start" id="start">
+    <input type="hidden" name="original_text" value="{{ text }}">
+    <textarea name="typed" placeholder="Start typing here..." required></textarea>
+    <button type="submit" id="checkBtn">Check Speed</button>
+</form>
+
+    {% if result %}
+    <div class="result">
+        <p>Time: {{ result.time }} sec</p>
+        <p>Speed: {{ result.wpm }} WPM</p>
+        <p>Accuracy: {{ result.accuracy }}%</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Keyboard HTML and JS -->
+<div class="keyboard-container">
+    <div class="keyboard">
+        <div class="row">
+        <div class="key" data-key="q">Q</div>
+        <div class="key" data-key="w">W</div>
+        <div class="key" data-key="e">E</div>
+        <div class="key" data-key="r">R</div>
+        <div class="key" data-key="t">T</div>
+        <div class="key" data-key="y">Y</div>
+        <div class="key" data-key="u">U</div>
+        <div class="key" data-key="i">I</div>
+        <div class="key" data-key="o">O</div>
+        <div class="key" data-key="p">P</div>
+    </div>
+
+    <div class="row">
+        <div class="key" data-key="a">A</div>
+        <div class="key" data-key="s">S</div>
+        <div class="key" data-key="d">D</div>
+        <div class="key" data-key="f">F</div>
+        <div class="key" data-key="g">G</div>
+        <div class="key" data-key="h">H</div>
+        <div class="key" data-key="j">J</div>
+        <div class="key" data-key="k">K</div>
+        <div class="key" data-key="l">L</div>
+    </div>
+
+    <div class="row">
+        <div class="key" data-key="z">Z</div>
+        <div class="key" data-key="x">X</div>
+        <div class="key" data-key="c">C</div>
+        <div class="key" data-key="v">V</div>
+        <div class="key" data-key="b">B</div>
+        <div class="key" data-key="n">N</div>
+        <div class="key" data-key="m">M</div>
+    </div>
+
+    <div class="row">
+        <div class="key wide" data-key=" ">SPACE</div>
+    </div>
+ <!-- rows and keys as before -->
+</div>
+</div>
+<script>
+// Set start time
+document.getElementById("start").value = Date.now() / 1000;
+
+// Keyboard glow
+const keys = document.querySelectorAll('.key');
+
+document.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    const el = document.querySelector(`.key[data-key="${key}"]`);
+    if(el){ el.classList.add('active'); }
+});
+
+document.addEventListener('keyup', (e) => {
+    const key = e.key.toLowerCase();
+    const el = document.querySelector(`.key[data-key="${key}"]`);
+    if(el){ el.classList.remove('active'); }
+});
+
+// Trigger Enter in textarea
+const textarea = document.querySelector('textarea');
+const submitBtn = document.getElementById('checkBtn');
+
+textarea.addEventListener('keydown', function(e) {
+    if(e.key === "Enter" && !e.shiftKey){
+        e.preventDefault();           // Prevent new line
+        submitBtn.click();            // Trigger button click
+    }
+});
+</script>
+
+</body>
+</html>
