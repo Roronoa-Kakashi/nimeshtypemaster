@@ -22,7 +22,7 @@ def level(level):
         wpm = round((words / time_taken) * 60)
         
         correct_chars = sum(1 for a, b in zip(text_to_type, user_text) if a == b)
-        accuracy = (correct_chars / len(text_to_type)) * 100
+        accuracy =round((correct_chars / len(text_to_type)) * 100)
         result = {
             "time": round(time_taken, 2),
             "wpm": wpm,
